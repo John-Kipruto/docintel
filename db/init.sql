@@ -1,0 +1,12 @@
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+CREATE TABLE tenants(id uuid PRIMARY KEY DEFAULT gen_random_uuid(),name text NOT NULL);
+CREATE TABLE users(id uuid PRIMARY KEY DEFAULT gen_random_uuid(),tenant_id uuid NOT NULL REFERENCES tenants(id),email text UNIQUE NOT NULL,password_hash text NOT NULL,role text NOT NULL CHECK(role IN ('ADMIN','MEMBER','REVIEWER')));
+CREATE TABLE audit(id bigserial PRIMARY KEY,tenant_id uuid NOT NULL REFERENCES tenants(id),actor_id uuid NOT NULL REFERENCES users(id),action text NOT NULL,details jsonb NOT NULL DEFAULT '{}',created_at timestamptz DEFAULT now());
+CREATE EXTENSION IF NOT EXISTS vector;
+CREATE TABLE documents(id uuid PRIMARY KEY DEFAULT gen_random_uuid(),tenant_id uuid NOT NULL REFERENCES tenants(id),name text NOT NULL,content text NOT NULL,created_at timestamptz DEFAULT now());
+CREATE TABLE chunks(id uuid PRIMARY KEY DEFAULT gen_random_uuid(),document_id uuid NOT NULL REFERENCES documents(id) ON DELETE CASCADE,position int NOT NULL,content text NOT NULL,embedding vector(1536) NOT NULL,UNIQUE(document_id,position));
+CREATE INDEX ON documents(tenant_id);CREATE INDEX ON chunks(document_id);
+CREATE TABLE answers(id uuid PRIMARY KEY DEFAULT gen_random_uuid(),tenant_id uuid NOT NULL REFERENCES tenants(id),question text NOT NULL,answer text NOT NULL,sources jsonb NOT NULL,mode text NOT NULL,created_at timestamptz DEFAULT now());
+CREATE TABLE reviews(id uuid PRIMARY KEY DEFAULT gen_random_uuid(),answer_id uuid NOT NULL REFERENCES answers(id),actor_id uuid NOT NULL REFERENCES users(id),decision text NOT NULL CHECK(decision IN ('APPROVED','REJECTED')),comment text NOT NULL,created_at timestamptz DEFAULT now());
+CREATE TABLE evaluations(id uuid PRIMARY KEY DEFAULT gen_random_uuid(),answer_id uuid NOT NULL REFERENCES answers(id),expected text NOT NULL,score double precision NOT NULL,created_at timestamptz DEFAULT now());
+CREATE TABLE embedding_config(id boolean PRIMARY KEY DEFAULT true CHECK(id),model text NOT NULL);
