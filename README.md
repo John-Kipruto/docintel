@@ -109,21 +109,21 @@ Register a workspace and ingest the text in `examples/leave-policy.txt`. Ask “
 
 **API reference** (all routes under `/api`; protected routes require a bearer token).
 
-| Method | Path |
-| --- | --- |
-| GET | `/health` |
-| POST | `/register` |
-| POST | `/login` |
-| GET | `/documents` |
-| POST | `/documents` |
-| POST | `/search` |
-| POST | `/ask` |
-| GET | `/answers` |
-| POST | `/classify` |
-| POST | `/reviews` |
-| GET | `/reviews` |
-| POST | `/evaluate` |
-| GET | `/audit` |
+| Method | Path         |
+| ------ | ------------ |
+| GET    | `/health`    |
+| POST   | `/register`  |
+| POST   | `/login`     |
+| GET    | `/documents` |
+| POST   | `/documents` |
+| POST   | `/search`    |
+| POST   | `/ask`       |
+| GET    | `/answers`   |
+| POST   | `/classify`  |
+| POST   | `/reviews`   |
+| GET    | `/reviews`   |
+| POST   | `/evaluate`  |
+| GET    | `/audit`     |
 
 ## 🧪 <a id="testing"></a>Testing
 
@@ -141,16 +141,6 @@ From the project root, within the original suite, run `node ../scripts/smoke.mjs
 Host the NestJS API and its backing services on a Docker VPS or a compatible managed platform. Keep databases and internal services private; expose only the API behind HTTPS. Configure strong secrets, backups, rate limits and allowed origins.
 
 For Vercel, select `web` as the project root and set `API_INTERNAL_URL` to the public HTTPS API **origin**, without `/api`. The existing Next.js rewrite adds `/api` automatically. Set the backend `CORS_ORIGINS` to the appropriate web origins.
-
-## 🚧 <a id="project-status"></a>Project Status
-
-Text-only synchronous ingestion. PDF/DOCX parsing, OCR, agents, usage accounting and document-level ACLs are not included. Local vectors are lexical, not semantic. Token recall is not factual accuracy. Switching embedding models requires a migration or a fresh disposable database. Never send unauthorized text to external providers.
-
-Full dependency-backed builds and end-to-end deployment were not verified during initial assembly. Run the tests and validate the deployed flows before treating this as a public demo.
-
-## 🖼️ <a id="assets"></a>Assets
-
-The hero image is a conceptual product illustration, not a captured application screenshot. Place the previously generated `docintel_neon_document_intelligence.png` in `assets/readme/` in the repository. Replace it with real screenshots when available.
 
 ## 👨‍💻 <a id="author"></a>Author
 
